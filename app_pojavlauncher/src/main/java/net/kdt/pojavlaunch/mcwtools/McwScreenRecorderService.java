@@ -222,8 +222,7 @@ public class McwScreenRecorderService extends Service {
         mRecorder.setOutputFile(out.getAbsolutePath());
         mRecorder.prepare();
         Surface surface = mRecorder.getSurface();
-        DisplayManager dmgr = (DisplayManager) getSystemService(DISPLAY_SERVICE);
-        mVirtualDisplay = dmgr.createVirtualDisplay("mcw-screen", w, h, dm.densityDpi,
+        mVirtualDisplay = mProjection.createVirtualDisplay("mcw-screen", w, h, dm.densityDpi,
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, surface, null, null);
         mRecorder.start();
         sFile = out.getAbsolutePath();
