@@ -1,3 +1,14 @@
+# MC Weather Launcher Mobile (Android)
+
+这是 MC Weather Launcher 的手机版安卓端（Android 5.0+），基于开源项目 **Angel Aura Amethyst (Android)**（LGPL-3.0）构建，保留其本地 Minecraft Java 版启动引擎，并换上 MC Weather Launcher 的应用名、包名与图标。完整源码在本仓库公开，遵循 LGPL-3.0。
+
+- 应用显示名：MC Weather
+- 包名：`com.taijisectleader.mcweather`
+- 安装包：GitHub Actions → **MC Weather Android build** → 下载 `mc-weather-launcher-android-0.15.0`
+- 安装说明：[安卓安装说明.md](安卓安装说明.md)
+
+---
+
 <h1 align="center">Angel Aura Amethyst</h1>
 
 <img src="https://github.com/AngelAuraMC/Amethyst-Android/blob/v3_openjdk/app_pojavlauncher/src/main/assets/amethyst.png" align="left" width="130" height="130" alt="Amethyst logo">

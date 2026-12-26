@@ -2,58 +2,6 @@ plugins {
     id 'com.android.application' version '9.3.1'
 }
 
-static def getDate() { return new Date().format('yyyyMMdd') }
-
-def getVersionName = {
-    // Get the last version tag, as well as the short head of the last commit
-    String TAG = ""
-    String semVer = "1.1.7"
-    // Used by the fallback for github actions
-    String TAG_PART_COMMIT = ""
-    String TAG_STRING
-
-    try {
-        TAG = providers.exec {
-            commandLine 'git', 'describe', '--tags'
-            ignoreExitValue = true
-        }.getStandardOutput().asText.get()
-    } catch (Exception e) {
-        e.printStackTrace()
-    }
-
-    // Fallback for action builds
-    if (TAG.toString().trim().isEmpty()) {
-        try {
-            TAG_PART_COMMIT = providers.exec {
-                commandLine 'git', 'describe', '--always', '--tags'
-                ignoreExitValue = true
-            }.getStandardOutput().asText.get()
-        } catch (Exception ignored) {
-        }
-    }
-
-
-    if(!TAG.isBlank()){
-        TAG_STRING = TAG
-    }else {
-        if(TAG_PART_COMMIT.isBlank()){
-             //Fallback no repo
-            return ("LOCAL-" + "${getDate()}")
-        }else {
-            // Used by github actions
-            TAG_STRING =  'amethyst-legacy-' + "${getDate()}" + "-" + TAG_PART_COMMIT.toString().trim()
-        }
-
-    }
-
-    def isRelease = project.gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
-    if(!isRelease){
-        return TAG_STRING.trim().replace("-g", "-") + "-" + "debug-" + semVer
-    }else {
-        return TAG_STRING.trim().replace("-g", "-") + "-" + "release-" + semVer
-    }
-}
-
 def getCFApiKey = {
     String key = System.getenv("CURSEFORGE_API_KEY");
     if(key != null) return key;
@@ -86,10 +34,10 @@ android {
             keyPassword "android"
         }
         customRelease {
-            storeFile file("aamc_upload.jks")
-            storePassword System.getenv("GPLAY_KEYSTORE_PASSWORD")
-            keyAlias "android_github_release"
-            keyPassword System.getenv("GPLAY_KEYSTORE_PASSWORD")
+            storeFile file("mcweather-release.jks")
+            storePassword System.getenv("MCW_RELEASE_STORE_PASSWORD") ?: "mcweather2026"
+            keyAlias "mcweather"
+            keyPassword System.getenv("MCW_RELEASE_KEY_PASSWORD") ?: "mcweather2026"
         }
         googlePlayBuild {
             storeFile file("upload.jks")
@@ -100,11 +48,11 @@ android {
     }
 
     defaultConfig {
-        applicationId "org.angelauramc.amethyst"
+        applicationId "com.taijisectleader.mcweather"
         minSdkVersion 21
         targetSdkVersion 34
-        versionCode 10000000
-        versionName getVersionName()
+        versionCode 1500
+        versionName "0.15.0"
         multiDexEnabled true //important
         resValue 'string', 'curseforge_api_key', getCFApiKey()
         externalNativeBuild {
@@ -122,11 +70,11 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.customDebug
-            resValue "string", "app_name", "Amethyst (Debug)"
-            resValue "string", "app_short_name", "Amethyst (Debug)"
-            resValue 'string', 'application_package', 'org.angelauramc.amethyst.debug'
-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder.debug'
-            resValue 'string', 'shareProviderAuthority', 'org.angelauramc.amethyst.scoped.controlfolder.debug'
+            resValue "string", "app_name", "MC Weather (Debug)"
+            resValue "string", "app_short_name", "MC Weather (Debug)"
+            resValue 'string', 'application_package', 'com.taijisectleader.mcweather.debug'
+            resValue 'string', 'storageProviderAuthorities', 'com.taijisectleader.mcweather.scoped.gamefolder.debug'
+            resValue 'string', 'shareProviderAuthority', 'com.taijisectleader.mcweather.scoped.controlfolder.debug'
         }
         proguard {
             initWith debug
@@ -146,10 +94,10 @@ android {
             // defaultConfig already set
             // multiDexEnabled = true
             // debuggable = true
-            resValue "string", "app_name", "Amethyst"
-            resValue "string", "app_short_name", "Amethyst"
-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder'
-            resValue 'string', 'application_package', 'org.angelauramc.amethyst'
+            resValue "string", "app_name", "MC Weather"
+            resValue "string", "app_short_name", "MC Weather"
+            resValue 'string', 'storageProviderAuthorities', 'com.taijisectleader.mcweather.scoped.gamefolder'
+            resValue 'string', 'application_package', 'com.taijisectleader.mcweather'
         }
         gplay {
             initWith release
