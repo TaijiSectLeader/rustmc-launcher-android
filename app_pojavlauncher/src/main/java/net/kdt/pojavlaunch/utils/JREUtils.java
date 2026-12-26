@@ -406,6 +406,10 @@ public class JREUtils {
             userArgs.add("-javaagent:"+new File(Tools.DIR_DATA,"arc_dns_injector/arc_dns_injector.jar").getAbsolutePath()+"=23.95.137.176");
         }
 
+        // MC Weather 工具箱：低内存/线程/GC 优化参数（用户可在工具箱中开关）
+        try {
+            userArgs.addAll(net.kdt.pojavlaunch.mcwtools.McwOptimization.buildExtraArgs(activity));
+        } catch (Throwable ignored) {}
         userArgs.addAll(JVMArgs);
         activity.runOnUiThread(() -> Toast.makeText(activity, activity.getString(R.string.autoram_info_msg,LauncherPreferences.PREF_RAM_ALLOCATION), Toast.LENGTH_SHORT).show());
         System.out.println(JVMArgs);

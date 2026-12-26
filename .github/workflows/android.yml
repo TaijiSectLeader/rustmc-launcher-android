@@ -45,17 +45,17 @@ jobs:
         run: |
           gradle :app_pojavlauncher:assembleRelease --no-daemon
           cp app_pojavlauncher/build/outputs/apk/release/app_pojavlauncher-release.apk \
-             out/mc-weather-launcher-android-0.15.0.apk
+             out/mc-weather-launcher-android-0.16.0.apk
           ls -lh out
 
       - name: Generate checksums
         run: |
           cd out
-          sha256sum mc-weather-launcher-android-0.15.0.apk > SHA256SUMS.txt
+          sha256sum mc-weather-launcher-android-0.16.0.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mc-weather-launcher-android-0.15.0
+          name: mc-weather-launcher-android-0.16.0
           path: out/*
